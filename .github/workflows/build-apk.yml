@@ -1,7 +1,8 @@
 name: Build APK
 
 # Builds a debug APK of the foss flavor and attaches it to the run as an artifact.
-# The debug key is generated per run, so a new APK does not install over an older one.
+# With the DEBUG_KEYSTORE_BASE64 secret set, every build is signed with the same debug key,
+# so a new APK installs over the previous one. Without it the key is generated per run.
 
 on:
   workflow_dispatch:
@@ -34,6 +35,19 @@ jobs:
           java-version: 17
 
       - uses: gradle/actions/setup-gradle@v4
+
+      - name: Restore persistent debug key
+        env:
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
+            keystore_dir="${ANDROID_USER_HOME:-$HOME/.android}"
+            mkdir -p "$keystore_dir"
+            echo "$DEBUG_KEYSTORE_BASE64" | base64 -d > "$keystore_dir/debug.keystore"
+            echo "Using the persistent debug key"
+          else
+            echo "::warning::DEBUG_KEYSTORE_BASE64 is not set: this APK is signed with a throwaway key"
+          fi
 
       - name: Build debug APK
         run: ./gradlew assembleFossDebug --no-daemon
