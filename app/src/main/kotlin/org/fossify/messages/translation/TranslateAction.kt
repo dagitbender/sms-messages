@@ -43,7 +43,9 @@ class TranslateAction(private val activity: SimpleActivity) {
     private fun translate(text: String) {
         val config = activity.config
         // The language subtag alone ("ru", not "ru-RU"): one stored translation serves every region.
-        val target = Locale.getDefault().toLanguageTag().substringBefore('-')
+        val target = config.translationTargetLanguage.ifEmpty {
+            Locale.getDefault().toLanguageTag().substringBefore('-')
+        }
         activity.toast(R.string.translating)
         ensureBackgroundThread {
             try {

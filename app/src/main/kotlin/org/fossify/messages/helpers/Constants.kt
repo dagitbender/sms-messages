@@ -125,3 +125,4 @@ fun generateStableId(type: Int, key: Long): Long {
 const val TRANSLATION_SERVER_URL = "translation_server_url"
 const val TRANSLATION_SERVER_TOKEN = "translation_server_token"
 const val TRANSLATION_CONSENT_GIVEN = "translation_consent_given"
+const val TRANSLATION_TARGET_LANGUAGE = "translation_target_language"

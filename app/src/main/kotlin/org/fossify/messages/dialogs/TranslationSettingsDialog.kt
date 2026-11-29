@@ -14,11 +14,14 @@ class TranslationSettingsDialog(
     private val activity: SimpleActivity,
     private val onSaved: () -> Unit = {},
 ) {
+    private val languageTag = Regex("[a-z]{2,3}(-[a-z0-9]{2,8})?")
+
     init {
         val config = activity.config
         val binding = DialogTranslationSettingsBinding.inflate(activity.layoutInflater).apply {
             translationServerUrl.setText(config.translationServerUrl)
             translationServerToken.setText(config.translationServerToken)
+            translationTargetLanguage.setText(config.translationTargetLanguage)
         }
 
         activity.getAlertDialogBuilder()
@@ -29,6 +32,7 @@ class TranslationSettingsDialog(
                     alertDialog.getButton(BUTTON_POSITIVE).setOnClickListener {
                         val url = binding.translationServerUrl.text.toString().trim()
                         val token = binding.translationServerToken.text.toString().trim()
+                        val language = binding.translationTargetLanguage.text.toString().trim().lowercase()
                         // Both empty switches translation off; otherwise both are needed.
                         val bothEmpty = url.isEmpty() && token.isEmpty()
                         if (!bothEmpty && (!url.startsWith("https://") || token.isEmpty())) {
@@ -36,8 +40,14 @@ class TranslationSettingsDialog(
                             return@setOnClickListener
                         }
 
+                        if (language.isNotEmpty() && !languageTag.matches(language)) {
+                            activity.toast(R.string.translation_language_invalid)
+                            return@setOnClickListener
+                        }
+
                         config.translationServerUrl = url
                         config.translationServerToken = token
+                        config.translationTargetLanguage = language
                         alertDialog.dismiss()
                         if (!bothEmpty) {
                             onSaved()

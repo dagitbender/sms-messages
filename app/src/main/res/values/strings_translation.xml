@@ -9,4 +9,7 @@
     <string name="translation_server_url">Server address (https://…)</string>
     <string name="translation_server_token">Access token</string>
     <string name="translation_settings_invalid">Enter an address that starts with https:// and a token</string>
+    <string name="translation_target_language">Translate into</string>
+    <string name="translation_target_language_help">Language code such as ru, en or de. Empty: the language of the phone.</string>
+    <string name="translation_language_invalid">Enter a language code such as ru, or leave the field empty</string>
 </resources>

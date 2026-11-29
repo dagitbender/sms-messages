@@ -162,6 +162,12 @@ class Config(context: Context) : BaseConfig(context) {
         set(translationServerToken) = prefs.edit()
             .putString(TRANSLATION_SERVER_TOKEN, translationServerToken).apply()
 
+    /** Language tag such as "ru"; empty means the language of the phone. */
+    var translationTargetLanguage: String
+        get() = prefs.getString(TRANSLATION_TARGET_LANGUAGE, "")!!
+        set(translationTargetLanguage) = prefs.edit()
+            .putString(TRANSLATION_TARGET_LANGUAGE, translationTargetLanguage).apply()
+
     var translationConsentGiven: Boolean
         get() = prefs.getBoolean(TRANSLATION_CONSENT_GIVEN, false)
         set(translationConsentGiven) = prefs.edit()
