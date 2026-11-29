@@ -120,3 +120,8 @@ fun generateStableId(type: Int, key: Long): Long {
     require(type in 0 until (1 shl THREAD_TYPE_BITS))
     return (type.toLong() shl THREAD_TYPE_SHIFT) or (key and THREAD_KEY_MASK)
 }
+
+// translation
+const val TRANSLATION_SERVER_URL = "translation_server_url"
+const val TRANSLATION_SERVER_TOKEN = "translation_server_token"
+const val TRANSLATION_CONSENT_GIVEN = "translation_consent_given"

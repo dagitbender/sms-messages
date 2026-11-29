@@ -38,6 +38,11 @@
         android:title="@string/select_text"
         app:showAsAction="never" />
     <item
+        android:id="@+id/cab_translate"
+        android:showAsAction="never"
+        android:title="@string/translate_message"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/cab_select_all"
         android:icon="@drawable/ic_select_all_vector"
         android:showAsAction="never"

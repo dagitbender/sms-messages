@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings of the translation feature, kept apart from strings.xml that comes from upstream. -->
+<resources>
+    <string name="translate_message">Translate</string>
+    <string name="translating">Translating…</string>
+    <string name="translation_failed">Translation failed: %s</string>
+    <string name="translation_consent">To translate a message, the app sends its text to the translation server. Before that, codes, amounts, dates, links and other values are replaced with placeholders on your phone, so they never leave it. Names in the text are not recognised and are sent as they are.</string>
+    <string name="translation_settings">Translation server</string>
+    <string name="translation_server_url">Server address (https://…)</string>
+    <string name="translation_server_token">Access token</string>
+    <string name="translation_settings_invalid">Enter an address that starts with https:// and a token</string>
+</resources>

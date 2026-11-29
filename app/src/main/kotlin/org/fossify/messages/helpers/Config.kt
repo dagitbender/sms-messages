@@ -151,4 +151,19 @@ class Config(context: Context) : BaseConfig(context) {
         get() = prefs.getBoolean(KEEP_CONVERSATIONS_ARCHIVED, false)
         set(keepConversationsArchived) = prefs.edit()
             .putBoolean(KEEP_CONVERSATIONS_ARCHIVED, keepConversationsArchived).apply()
+
+    var translationServerUrl: String
+        get() = prefs.getString(TRANSLATION_SERVER_URL, "")!!
+        set(translationServerUrl) = prefs.edit()
+            .putString(TRANSLATION_SERVER_URL, translationServerUrl).apply()
+
+    var translationServerToken: String
+        get() = prefs.getString(TRANSLATION_SERVER_TOKEN, "")!!
+        set(translationServerToken) = prefs.edit()
+            .putString(TRANSLATION_SERVER_TOKEN, translationServerToken).apply()
+
+    var translationConsentGiven: Boolean
+        get() = prefs.getBoolean(TRANSLATION_CONSENT_GIVEN, false)
+        set(translationConsentGiven) = prefs.edit()
+            .putBoolean(TRANSLATION_CONSENT_GIVEN, translationConsentGiven).apply()
 }

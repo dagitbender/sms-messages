@@ -49,8 +49,8 @@ jobs:
             echo "::warning::DEBUG_KEYSTORE_BASE64 is not set: this APK is signed with a throwaway key"
           fi
 
-      - name: Build debug APK
-        run: ./gradlew assembleFossDebug --no-daemon
+      - name: Run unit tests and build debug APK
+        run: ./gradlew testFossDebugUnitTest assembleFossDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
