@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Values of the Fossify commons library that this fork replaces with its own. -->
+<resources>
+    <!-- The only thing this switch does in the library is to turn off its automatic
+         "rate the app" and "donate to Fossify" prompts, which are not ours to show. -->
+    <bool name="is_paid_app">true</bool>
+</resources>
