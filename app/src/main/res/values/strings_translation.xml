@@ -4,7 +4,7 @@
     <string name="translate_message">Translate</string>
     <string name="translating">Translating…</string>
     <string name="translation_failed">Translation failed: %s</string>
-    <string name="translation_consent">To translate a message, the app sends its text to the translation server. Before that, codes, amounts, dates, links and other values are replaced with placeholders on your phone, so they never leave it. Names in the text are not recognised and are sent as they are.</string>
+    <string name="translation_consent">To translate a message, the app sends its text and who sent it to the translation server. Before that, codes, amounts, dates, links and other values in the text are replaced with placeholders on your phone, so they never leave it. Names in the text are not recognised and are sent as they are. The sender is sent as it is when it is a service name or a short code; of a phone number only the first digits are sent.</string>
     <string name="translation_settings">Translation server</string>
     <string name="translation_server_url">Server address (https://…)</string>
     <string name="translation_server_token">Access token</string>

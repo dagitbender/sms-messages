@@ -274,7 +274,8 @@ class ThreadAdapter(
     private fun translate() {
         val firstItem = getSelectedItems().firstOrNull() as? Message ?: return
         if (firstItem.body.trim().isNotEmpty()) {
-            TranslateAction(activity as SimpleActivity).run(firstItem.body)
+            val sender = if (firstItem.isReceivedMessage()) firstItem.senderPhoneNumber else ""
+            TranslateAction(activity as SimpleActivity).run(firstItem.body, sender)
         }
     }
 

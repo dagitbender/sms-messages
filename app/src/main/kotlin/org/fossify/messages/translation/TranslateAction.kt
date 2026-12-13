@@ -14,14 +14,16 @@ import java.util.Locale
 
 /**
  * The "Translate" action of a message: asks for the server once, asks for consent once,
- * then shows the translation. Only the template made by [MessageMasker] leaves the device.
+ * then shows the translation. Only what [MessageMasker] made of the text and of the sender
+ * leaves the device.
  */
 class TranslateAction(private val activity: SimpleActivity) {
-    fun run(text: String) {
+    /** [sender] is the address the message came from, empty for a message the user wrote. */
+    fun run(text: String, sender: String) {
         val config = activity.config
         when {
             config.translationServerUrl.isEmpty() || config.translationServerToken.isEmpty() -> {
-                TranslationSettingsDialog(activity) { run(text) }
+                TranslationSettingsDialog(activity) { run(text, sender) }
             }
 
             !config.translationConsentGiven -> {
@@ -32,15 +34,15 @@ class TranslateAction(private val activity: SimpleActivity) {
                     negative = org.fossify.commons.R.string.cancel
                 ) {
                     config.translationConsentGiven = true
-                    run(text)
+                    run(text, sender)
                 }
             }
 
-            else -> translate(text)
+            else -> translate(text, sender)
         }
     }
 
-    private fun translate(text: String) {
+    private fun translate(text: String, sender: String) {
         val config = activity.config
         // The language subtag alone ("ru", not "ru-RU"): one stored translation serves every region.
         val target = config.translationTargetLanguage.ifEmpty {
@@ -54,7 +56,8 @@ class TranslateAction(private val activity: SimpleActivity) {
                     serverUrl = config.translationServerUrl,
                     token = config.translationServerToken,
                     template = masked.template,
-                    target = target
+                    target = target,
+                    sender = MessageMasker.maskSender(sender)
                 )
                 val result = MessageMasker.unmask(translated, masked.values)
                 activity.runOnUiThread {

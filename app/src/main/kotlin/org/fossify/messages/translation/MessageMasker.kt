@@ -35,6 +35,9 @@ data class MaskedMessage(val template: String, val values: Map<String, String>)
  * After masking, no digit is left in the template. Known limit: names and codes made of
  * letters only are not recognised and stay in the template.
  *
+ * [maskSender] does the same for the sender of a message: a service's name or short code is
+ * sent as it is, a phone number keeps only its first digits.
+ *
  * The functions are pure and depend on nothing but their arguments, so what leaves the
  * device can be checked by reading this file and its tests.
  */
@@ -76,6 +79,10 @@ object MessageMasker {
             "|de usuario|contrasena|contraseña|senha|ref|reference number"
 
     private val placeholder = Regex("""\{[A-Z][A-Z0-9_]*(?:#[0-9]+)?\}""")
+
+    private const val SENDER_KEPT_DIGITS = 5
+    private const val SHORT_CODE_MAX_DIGITS = 6
+    private const val SENDER_MAX_LENGTH = 32
 
     private enum class Length { NONE, DIGITS, CHARS }
 
@@ -194,6 +201,34 @@ object MessageMasker {
     /** Puts [values] back into [template], which may be the original or its translation. */
     fun unmask(template: String, values: Map<String, String>): String {
         return placeholder.replace(template) { match -> values[match.value] ?: match.value }
+    }
+
+    /**
+     * What the app may send about who sent a message.
+     *
+     * | Sender                               | Sent as                                      |
+     * |--------------------------------------|----------------------------------------------|
+     * | name of a service (Google, InfoSMS)  | as it is                                     |
+     * | short code, up to 6 digits (1234)    | as it is                                     |
+     * | phone number (+1 202 555-01-23)      | first 5 digits, then asterisks: +12025****** |
+     * | e-mail address                       | {EMAIL}                                      |
+     *
+     * A phone number may belong to a person, so only what tells the country and the operator
+     * leaves the device, together with the number's length.
+     */
+    fun maskSender(address: String): String {
+        val sender = address.trim()
+        val digits = sender.filter { it.isDigit() }
+        val isNumber = digits.isNotEmpty() && sender.all { it.isDigit() || it in "+ -()." }
+        return when {
+            sender.contains('@') -> "{EMAIL}"
+            !isNumber -> sender.take(SENDER_MAX_LENGTH)
+            digits.length <= SHORT_CODE_MAX_DIGITS -> digits
+            else -> {
+                val plus = if (sender.startsWith("+")) "+" else ""
+                plus + digits.take(SENDER_KEPT_DIGITS) + "*".repeat(digits.length - SENDER_KEPT_DIGITS)
+            }
+        }
     }
 
     /** The placeholders used in [template], to check that a translation kept them all. */

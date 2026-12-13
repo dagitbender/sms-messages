@@ -168,4 +168,23 @@ class MessageMaskerTest {
         )
         assertEquals(emptySet<String>(), MessageMasker.placeholders("no placeholders {here}"))
     }
+
+    @Test
+    fun serviceSendersAreSentAsTheyAre() {
+        assertEquals("Google", MessageMasker.maskSender("Google"))
+        assertEquals("1xBet", MessageMasker.maskSender(" 1xBet "))
+        assertEquals("1234", MessageMasker.maskSender("1234"))
+        assertEquals("900", MessageMasker.maskSender("900"))
+        assertEquals("", MessageMasker.maskSender(""))
+    }
+
+    @Test
+    fun phoneNumberSendersKeepOnlyTheirFirstDigits() {
+        assertEquals("+12025******", MessageMasker.maskSender("+1 202 555-01-23"))
+        assertEquals("+97250*******", MessageMasker.maskSender("+972501234567"))
+        assertEquals("05012*****", MessageMasker.maskSender("050-123-4567"))
+        assertEquals("89161******", MessageMasker.maskSender("8 (916) 123-45-67"))
+        assertEquals("12345**", MessageMasker.maskSender("1234567"))
+        assertEquals("{EMAIL}", MessageMasker.maskSender("1234567890@vtext.com"))
+    }
 }

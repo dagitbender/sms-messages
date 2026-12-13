@@ -10,8 +10,9 @@ import java.net.URL
 class TranslationException(message: String) : IOException(message)
 
 /**
- * Talks to the translation server. The request carries a template made by [MessageMasker]
- * and the target language, nothing else: no sender, no phone number, no device id.
+ * Talks to the translation server. The request carries a template and a sender, both made
+ * by [MessageMasker], and the target language. Nothing else: no device id, nothing about
+ * the owner of the phone.
  */
 object TranslationClient {
     private const val CONNECT_TIMEOUT_MS = 10_000
@@ -20,7 +21,13 @@ object TranslationClient {
 
     /** Blocks until the server answers, so call it from a background thread. */
     @Throws(IOException::class)
-    fun translate(serverUrl: String, token: String, template: String, target: String): String {
+    fun translate(
+        serverUrl: String,
+        token: String,
+        template: String,
+        target: String,
+        sender: String,
+    ): String {
         val url = URL(serverUrl.trim().trimEnd('/') + "/v1/translate")
         val connection = url.openConnection() as HttpURLConnection
         try {
@@ -31,7 +38,10 @@ object TranslationClient {
             connection.setRequestProperty("Content-Type", "application/json; charset=utf-8")
             connection.setRequestProperty("Authorization", "Bearer ${token.trim()}")
 
-            val request = JSONObject().put("template", template).put("target", target)
+            val request = JSONObject()
+                .put("template", template)
+                .put("target", target)
+                .put("sender", sender)
             connection.outputStream.use { it.write(request.toString().toByteArray(Charsets.UTF_8)) }
 
             val code = connection.responseCode
